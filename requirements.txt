@@ -1,0 +1,29 @@
+
+# Data manipulation
+numpy
+pandas
+
+# Data visualization
+matplotlib
+seaborn
+
+# Machine Learning
+scikit-learn
+joblib
+
+# Deep Learning
+tensorflow
+
+# Signal processing
+scipy
+
+# Dashboard
+streamlit
+
+# Development and notebooks
+jupyter
+notebook
+ipykernel
+
+# Testing
+pytest
