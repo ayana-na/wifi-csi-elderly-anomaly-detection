@@ -1,0 +1,43 @@
+{
+ "model": "SVM",
+ "features": "both+smooth",
+ "train_mode": "aug",
+ "hyperparameters": {
+  "C": 10.0,
+  "gamma": "scale"
+ },
+ "seed": 0,
+ "train_on": "train",
+ "n_train_clips": 3181,
+ "n_train_groups": 361,
+ "augmentation_variants_level_noise": [
+  [
+   0,
+   0.05
+  ],
+  [
+   0,
+   0.1
+  ],
+  [
+   0,
+   0.2
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   0.1
+  ]
+ ],
+ "fit_seconds": 17.0,
+ "size_mb": 8.3,
+ "sklearn": "1.9.0",
+ "python": "3.14.6",
+ "split": "OFFICIAL group split (Anthony): train = folds 1-4, val = fold 0, test = LOCKED (104 groups)",
+ "load_with": "import joblib; p = joblib.load(path)  # needs src/classical_ml/wifisense_ml on PYTHONPATH; p.predict(X[N,250,90])",
+ "file": "SVM_both-smooth_aug_train.joblib",
+ "sha256": "2b82d135dea173bba1d0c574dcb4003cc931c8af63751dae1444e5de0e8f0819"
+}

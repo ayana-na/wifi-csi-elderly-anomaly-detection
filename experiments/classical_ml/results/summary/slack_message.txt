@@ -1,0 +1,12 @@
+Hi everyone,
+
+Update on my part (T6, T7, T11), after Aya's review.
+
+Summary
+Main result = grouped 5-fold cross-validation on the 452 development groups (the locked test is untouched). Best classical model on group-aware validation: SVM (both+smooth / aug); original -> group-aware validation (clean, each model's selected config): 0.981 -> 0.935, consistent with leakage in the released split (the two validation sets differ). The locked test set has not been used (waiting for the Dec 12 freeze).
+
+What was added after the review: per-class results with confusion matrices, cross-validation of the selected configs, all feature configurations side by side, a like-for-like noise table, adjusted paired comparisons, a reproducibility file, saved pipelines, an antenna ablation and a PCA outlier check.
+
+Caveats: noise/level shifts are simulations; the data come from one environment, so we claim nothing about new rooms, people or devices; level features score high but may be a recording-condition fingerprint; class names are inferred (not confirmed by SenseFi).
+
+Everything is on the branch jad/classical-ml-eda-stats (pull request, not merged to main). Details: RESULTS_SUMMARY.md.
