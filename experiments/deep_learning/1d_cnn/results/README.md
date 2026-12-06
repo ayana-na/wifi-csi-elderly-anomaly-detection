@@ -25,6 +25,7 @@ Validation results for the 1D-CNN trained on UT-HAR CSI data.
 - `validation_results.json`: overall validation metrics and experiment metadata
 - `classification_report.csv`: per-class precision, recall, F1-score, and support
 - `confusion_matrix.csv`: validation confusion matrix (rows = true labels, columns = predicted labels)
+- `training_log.csv`: per-epoch training and validation metrics
 
 ## Important notes
 
