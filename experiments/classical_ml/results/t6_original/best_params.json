@@ -1,0 +1,19 @@
+{
+ "RF": {
+  "n_estimators": 300,
+  "min_samples_leaf": 1,
+  "max_features": "sqrt"
+ },
+ "KNN": {
+  "n_neighbors": 3
+ },
+ "SVM": {
+  "C": 100.0,
+  "gamma": "scale"
+ },
+ "HGB": {
+  "max_iter": 250,
+  "learning_rate": 0.1,
+  "max_leaf_nodes": 31
+ }
+}

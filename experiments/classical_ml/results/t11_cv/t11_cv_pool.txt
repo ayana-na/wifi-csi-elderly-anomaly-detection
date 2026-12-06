@@ -1,0 +1,1 @@
+CV pool = development data only: 452 groups, 3982 clips (train + validation of the official split). Locked-test groups excluded: 104 groups, 991 clips; group overlap with the CV pool = 0 (asserted). The locked-test arrays were deleted from memory before any model was fitted.
