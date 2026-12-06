@@ -1,0 +1,18 @@
+{
+  "model": "1D-CNN",
+  "dataset": "UT-HAR",
+  "input_shape": [250, 90],
+  "num_classes": 7,
+  "training_samples": 3181,
+  "validation_samples": 801,
+  "model_parameters": 215623,
+  "validation": {
+    "accuracy": 0.9501,
+    "macro_f1": 0.9294,
+    "weighted_f1": 0.9502,
+    "loss": 0.2112
+  },
+  "split": "official group-aware development split",
+  "locked_test_accessed": false,
+  "class_names": "Numeric labels 0-6; semantic names not confirmed"
+}
