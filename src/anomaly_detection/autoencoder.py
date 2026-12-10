@@ -1,3 +1,16 @@
+"""Convolutional autoencoder for anomaly detection on Wi-Fi CSI windows.
+
+Trained on NORMAL windows only (every class except the anomaly class).
+Anomaly score = reconstruction MSE per window. Evaluated with the official grouped
+5-fold CV on the development groups (same folds as the classical baselines).
+
+By default each window's per-channel time-mean (signal level) is removed, so the model
+has to rely on motion rather than level. A level-only score is reported as a control.
+
+Run from the repo root:
+    python -m src.anomaly_detection.autoencoder
+    python -m src.anomaly_detection.autoencoder --keep-level --far 0.05
+"""
 import argparse
 import json
 import os
@@ -42,10 +55,11 @@ def prepare_fold(fold, anomaly_class, remove_level=True, raw_dir=None, split_dir
     tr_normal = d["y_train"] != anomaly_class
     X_tr, X_va = d["X_train"][tr_normal], d["X_val"]
 
+    # Control: how well does signal LEVEL alone separate the anomaly class? (computed on raw windows)
     lvl_tr, lvl_va = X_tr.mean(axis=(1, 2)), X_va.mean(axis=(1, 2))
     level_score = np.abs(lvl_va - lvl_tr.mean()) / (lvl_tr.std() + 1e-6)
 
-    if remove_level: 
+    if remove_level:  # per-window, per-channel time-mean removed
         X_tr = X_tr - X_tr.mean(axis=1, keepdims=True)
         X_va = X_va - X_va.mean(axis=1, keepdims=True)
 
@@ -67,6 +81,7 @@ def run_fold(fold, data, args):
     tf.keras.utils.set_random_seed(args.seed + fold)
     model = build_autoencoder(latent_filters=args.latent_filters)
 
+    # Early stopping uses NORMAL validation windows only -> no anomaly labels leak into training.
     val_normal = data["X_val"][data["is_anomaly"] == 0]
     stop = tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=args.patience, restore_best_weights=True)
     hist = model.fit(
@@ -86,10 +101,16 @@ def run_fold(fold, data, args):
         "roc_auc_level_only_control": float(roc_auc_score(y, data["level_score"])),
     }
 
+    # Diagnostics: is the reconstruction error just measuring how much the window varies over time?
+    win_var = data["X_val"].var(axis=1).mean(axis=1)
+    out["roc_auc_window_variance_control"] = float(roc_auc_score(y, win_var))
+    out["roc_auc_mse_per_variance"] = float(roc_auc_score(y, scores / (win_var + 1e-6)))
+
     keep = ~np.isin(g, args.exclude_groups)
     if (y[~keep] == 1).any() and (y[keep] == 1).any():
         out["roc_auc_excl_groups"] = float(roc_auc_score(y[keep], scores[keep]))
 
+    # Operating point: threshold = (1 - FAR) quantile of NORMAL validation scores.
     thr = float(np.quantile(scores[y == 0], 1 - args.far))
     pred = scores > thr
     out.update({
@@ -145,16 +166,21 @@ def main():
     summary = {
         "anomaly_class": args.anomaly_class, "remove_level": not args.keep_level, "far": args.far,
         "roc_auc": ms("roc_auc"), "roc_auc_level_only_control": ms("roc_auc_level_only_control"),
+        "roc_auc_window_variance_control": ms("roc_auc_window_variance_control"),
+        "roc_auc_mse_per_variance": ms("roc_auc_mse_per_variance"),
         "roc_auc_excl_groups": ms("roc_auc_excl_groups") if any("roc_auc_excl_groups" in r for r in results) else None,
         "anomaly_recall_at_far": ms("anomaly_recall"), "folds": results,
     }
     print(f"\nROC-AUC over folds: {summary['roc_auc']['mean']:.4f} +/- {summary['roc_auc']['std']:.4f}")
     print(f"Level-only control: {summary['roc_auc_level_only_control']['mean']:.4f}")
+    print(f"Window-variance control: {summary['roc_auc_window_variance_control']['mean']:.4f} | "
+          f"MSE/variance: {summary['roc_auc_mse_per_variance']['mean']:.4f}")
 
     tag = "keeplevel" if args.keep_level else "nolevel"
     os.makedirs(RESULTS_DIR, exist_ok=True)
     with open(os.path.join(RESULTS_DIR, f"autoencoder_cv_{tag}.json"), "w") as fh:
         json.dump(summary, fh, indent=2)
+    # Out-of-fold scores with group ids, for paired tests / group-bootstrap against the classical baselines.
     np.savez(os.path.join(RESULTS_DIR, f"autoencoder_oof_{tag}.npz"), **{k: np.concatenate(v) for k, v in oof.items()})
 
     import matplotlib
