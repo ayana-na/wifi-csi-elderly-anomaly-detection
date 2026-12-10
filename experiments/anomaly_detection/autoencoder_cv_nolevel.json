@@ -1,0 +1,143 @@
+{
+  "anomaly_class": 1,
+  "remove_level": true,
+  "far": 0.0074,
+  "roc_auc": {
+    "mean": 0.19713376535829766,
+    "std": 0.042992603437738294,
+    "n": 5
+  },
+  "roc_auc_level_only_control": {
+    "mean": 0.6112234912082087,
+    "std": 0.0907228100807508,
+    "n": 5
+  },
+  "roc_auc_window_variance_control": {
+    "mean": 0.19584965415681257,
+    "std": 0.019762783830242416,
+    "n": 5
+  },
+  "roc_auc_mse_per_variance": {
+    "mean": 0.7189873465558367,
+    "std": 0.045212151546620706,
+    "n": 5
+  },
+  "roc_auc_excl_groups": {
+    "mean": 0.19122762898696508,
+    "std": 0.0,
+    "n": 1
+  },
+  "anomaly_recall_at_far": {
+    "mean": 0.0028169014084507044,
+    "std": 0.006298783035210675,
+    "n": 5
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "epochs_run": 100,
+      "n_val": 801,
+      "n_val_anomaly": 72,
+      "roc_auc": 0.19097698521566836,
+      "roc_auc_level_only_control": 0.7145442767870752,
+      "roc_auc_window_variance_control": 0.19301554641060814,
+      "roc_auc_mse_per_variance": 0.7126200274348422,
+      "threshold": 1.508588433265686,
+      "false_alarm_rate": 0.00823045267489712,
+      "anomaly_recall": 0.0,
+      "auc_anomaly_vs_class": {
+        "0": 0.20703530633437175,
+        "2": 0.15265957446808512,
+        "3": 0.2640625,
+        "4": 0.18847150259067358,
+        "5": 0.1769230769230769,
+        "6": 0.2488662131519274
+      }
+    },
+    {
+      "fold": 1,
+      "epochs_run": 100,
+      "n_val": 801,
+      "n_val_anomaly": 72,
+      "roc_auc": 0.12947721383935373,
+      "roc_auc_level_only_control": 0.5213382106386221,
+      "roc_auc_window_variance_control": 0.178212162780064,
+      "roc_auc_mse_per_variance": 0.6595983843926231,
+      "threshold": 1.4373548030853271,
+      "false_alarm_rate": 0.00823045267489712,
+      "anomaly_recall": 0.0,
+      "auc_anomaly_vs_class": {
+        "0": 0.19587227414330222,
+        "2": 0.08522458628841609,
+        "3": 0.15031645569620256,
+        "4": 0.15900630011454753,
+        "5": 0.06923076923076922,
+        "6": 0.12613378684807258
+      }
+    },
+    {
+      "fold": 2,
+      "epochs_run": 100,
+      "n_val": 797,
+      "n_val_anomaly": 71,
+      "roc_auc": 0.20478795638846853,
+      "roc_auc_level_only_control": 0.5827804291312615,
+      "roc_auc_window_variance_control": 0.1755519341946999,
+      "roc_auc_mse_per_variance": 0.7397858223722501,
+      "threshold": 1.7742031812667847,
+      "false_alarm_rate": 0.008264462809917356,
+      "anomaly_recall": 0.0,
+      "auc_anomaly_vs_class": {
+        "0": 0.19248826291079812,
+        "2": 0.1669163919688343,
+        "3": 0.24407202709930464,
+        "4": 0.23406417888775952,
+        "5": 0.18419894366197184,
+        "6": 0.2604196608220753
+      }
+    },
+    {
+      "fold": 3,
+      "epochs_run": 100,
+      "n_val": 789,
+      "n_val_anomaly": 68,
+      "roc_auc": 0.2139185771395937,
+      "roc_auc_level_only_control": 0.7001101411438362,
+      "roc_auc_window_variance_control": 0.21644774414620216,
+      "roc_auc_mse_per_variance": 0.7016806722689076,
+      "threshold": 1.3438183069229126,
+      "false_alarm_rate": 0.008321775312066574,
+      "anomaly_recall": 0.0,
+      "auc_anomaly_vs_class": {
+        "0": 0.2418462434478742,
+        "2": 0.14473353443941678,
+        "3": 0.27196574832464626,
+        "4": 0.27304426925409336,
+        "5": 0.18474264705882354,
+        "6": 0.19717887154861943
+      }
+    },
+    {
+      "fold": 4,
+      "epochs_run": 100,
+      "n_val": 794,
+      "n_val_anomaly": 71,
+      "roc_auc": 0.24650809420840392,
+      "roc_auc_level_only_control": 0.5373443983402488,
+      "roc_auc_window_variance_control": 0.21602088325248864,
+      "roc_auc_mse_per_variance": 0.7812518263105604,
+      "roc_auc_excl_groups": 0.19122762898696508,
+      "threshold": 1.1495945453643799,
+      "false_alarm_rate": 0.008298755186721992,
+      "anomaly_recall": 0.014084507042253521,
+      "auc_anomaly_vs_class": {
+        "0": 0.23863938347063512,
+        "2": 0.18677019381244733,
+        "3": 0.2633267962203601,
+        "4": 0.30591841202656356,
+        "5": 0.20598591549295775,
+        "6": 0.34462091699130953
+      }
+    }
+  ]
+}

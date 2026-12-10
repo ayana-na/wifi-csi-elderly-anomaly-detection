@@ -1,0 +1,143 @@
+{
+  "anomaly_class": 1,
+  "remove_level": false,
+  "far": 0.0074,
+  "roc_auc": {
+    "mean": 0.4305617312138925,
+    "std": 0.03269942818447316,
+    "n": 5
+  },
+  "roc_auc_level_only_control": {
+    "mean": 0.6112234912082087,
+    "std": 0.0907228100807508,
+    "n": 5
+  },
+  "roc_auc_window_variance_control": {
+    "mean": 0.18676921012031256,
+    "std": 0.01791459307853389,
+    "n": 5
+  },
+  "roc_auc_mse_per_variance": {
+    "mean": 0.8542106363181119,
+    "std": 0.02269202318558567,
+    "n": 5
+  },
+  "roc_auc_excl_groups": {
+    "mean": 0.4076239574164886,
+    "std": 0.0,
+    "n": 1
+  },
+  "anomaly_recall_at_far": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 5
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "epochs_run": 96,
+      "n_val": 801,
+      "n_val_anomaly": 72,
+      "roc_auc": 0.4249542752629173,
+      "roc_auc_level_only_control": 0.7145442767870752,
+      "roc_auc_window_variance_control": 0.18402301478433164,
+      "roc_auc_mse_per_variance": 0.8584057308337143,
+      "threshold": 0.2694396674633026,
+      "false_alarm_rate": 0.00823045267489712,
+      "anomaly_recall": 0.0,
+      "auc_anomaly_vs_class": {
+        "0": 0.4762461059190032,
+        "2": 0.36513002364066194,
+        "3": 0.5463541666666667,
+        "4": 0.3812607944732297,
+        "5": 0.3784188034188034,
+        "6": 0.6354875283446713
+      }
+    },
+    {
+      "fold": 1,
+      "epochs_run": 100,
+      "n_val": 801,
+      "n_val_anomaly": 72,
+      "roc_auc": 0.3808489559518366,
+      "roc_auc_level_only_control": 0.5213382106386221,
+      "roc_auc_window_variance_control": 0.17863130620332268,
+      "roc_auc_mse_per_variance": 0.8189490931260478,
+      "threshold": 0.25933170318603516,
+      "false_alarm_rate": 0.00823045267489712,
+      "anomaly_recall": 0.0,
+      "auc_anomaly_vs_class": {
+        "0": 0.44859813084112155,
+        "2": 0.33575650118203304,
+        "3": 0.39152601969057665,
+        "4": 0.43828751431844215,
+        "5": 0.2611111111111111,
+        "6": 0.3633786848072562
+      }
+    },
+    {
+      "fold": 2,
+      "epochs_run": 100,
+      "n_val": 797,
+      "n_val_anomaly": 71,
+      "roc_auc": 0.46969696969696967,
+      "roc_auc_level_only_control": 0.5827804291312615,
+      "roc_auc_window_variance_control": 0.16251503511426685,
+      "roc_auc_mse_per_variance": 0.8783998758390564,
+      "threshold": 0.39350640773773193,
+      "false_alarm_rate": 0.008264462809917356,
+      "anomaly_recall": 0.0,
+      "auc_anomaly_vs_class": {
+        "0": 0.4494969818913481,
+        "2": 0.437099190890021,
+        "3": 0.48867890889641646,
+        "4": 0.518367939596341,
+        "5": 0.4821742957746478,
+        "6": 0.42972118424834715
+      }
+    },
+    {
+      "fold": 3,
+      "epochs_run": 100,
+      "n_val": 789,
+      "n_val_anomaly": 68,
+      "roc_auc": 0.43118218161050825,
+      "roc_auc_level_only_control": 0.7001101411438362,
+      "roc_auc_window_variance_control": 0.20286366973974054,
+      "roc_auc_mse_per_variance": 0.8479032389654891,
+      "threshold": 0.2394699901342392,
+      "false_alarm_rate": 0.008321775312066574,
+      "anomaly_recall": 0.0,
+      "auc_anomaly_vs_class": {
+        "0": 0.4957775189283634,
+        "2": 0.32497486173956763,
+        "3": 0.4955323901712584,
+        "4": 0.5242571255306246,
+        "5": 0.3529411764705882,
+        "6": 0.43517406962785116
+      }
+    },
+    {
+      "fold": 4,
+      "epochs_run": 61,
+      "n_val": 794,
+      "n_val_anomaly": 71,
+      "roc_auc": 0.44612627354723083,
+      "roc_auc_level_only_control": 0.5373443983402488,
+      "roc_auc_window_variance_control": 0.20581302475990104,
+      "roc_auc_mse_per_variance": 0.8673952428262521,
+      "roc_auc_excl_groups": 0.4076239574164886,
+      "threshold": 0.7895686626434326,
+      "false_alarm_rate": 0.008298755186721992,
+      "anomaly_recall": 0.0,
+      "auc_anomaly_vs_class": {
+        "0": 0.46319425989901675,
+        "2": 0.32990249187432286,
+        "3": 0.3827776787306115,
+        "4": 0.5798730205064584,
+        "5": 0.4005281690140845,
+        "6": 0.6056338028169014
+      }
+    }
+  ]
+}
