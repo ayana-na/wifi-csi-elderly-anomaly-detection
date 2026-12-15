@@ -17,7 +17,7 @@ locked-test rows are excluded from all model fitting and evaluation. SELECTION R
 over the 5 folds and the 4 T11 conditions (clean, noise 0.15, level+noise 0.15, noise 0.30).
 Resumable: every finished (variant, fold) is saved at once; re-running the same command skips it.
 
-Colab:  %run cnn_optimize.py --oof <t11_cv_oof_predictions.npz> --out /content/drive/MyDrive/cnn_opt --variants base aug
+
 """
 import argparse, json, sys, time
 from pathlib import Path
@@ -45,7 +45,7 @@ def add_lib(repo):
         sys.path.insert(0, p)
 
 
-def norm_cond(c):                      # identical to t11_stats.parse_conds, so seeds and OOF keys match
+def norm_cond(c):                     
     l, n = float(c[0]), float(c[1])
     return (int(l) if l == int(l) else l, n)
 
@@ -80,7 +80,7 @@ def mix_perturb(X, scales, rng):
     return out
 
 
-# ------------------------------------------------------------------ model (TensorFlow is imported lazily)
+
 _TC = None
 
 
@@ -105,7 +105,7 @@ def build_model(mean, std, center, reg, **_):
     if center:
         x = time_center_layer()()(x)
     x = layers.Normalization(mean=mean.astype("float32"), variance=(std ** 2).astype("float32"))(x)
-    for filters, k, pool in ((64, 7, True), (128, 5, True), (256, 3, False)):     # same body as the reported model
+    for filters, k, pool in ((64, 7, True), (128, 5, True), (256, 3, False)):    
         x = layers.Conv1D(filters, k, padding="same")(x)
         x = layers.BatchNormalization()(x)
         x = layers.Activation("relu")(x)
@@ -140,7 +140,7 @@ def train_fold(variant, Xtr, ytr, gtr, Xte, k, vdir, conds, seed=42, epochs=100,
     tf.keras.utils.set_random_seed(int(seed) + int(k))
     i_fit, i_es = next(GroupShuffleSplit(1, test_size=0.15, random_state=int(seed) + int(k)).split(Xtr, ytr, gtr))
     assert not (set(gtr[i_fit]) & set(gtr[i_es])), "group leak between fit and early-stopping parts"
-    scales = fit_scales(Xtr)                                  # as the classical Runner: fitted on the fold's training rows
+    scales = fit_scales(Xtr)                                 
     Xfit, yfit, Xes, yes = Xtr[i_fit], ytr[i_fit], Xtr[i_es], ytr[i_es]
     Z = Xfit - Xfit.mean(1, keepdims=True) if cfg["center"] else Xfit
     mean, std = Z.mean((0, 1)), np.maximum(Z.std((0, 1)), 1e-7)
@@ -152,7 +152,7 @@ def train_fold(variant, Xtr, ytr, gtr, Xte, k, vdir, conds, seed=42, epochs=100,
         LV = tf.constant([c[0] for c in cl], tf.float32); NZ = tf.constant([c[1] for c in cl], tf.float32)
         lscale = tf.constant(scales.level_scale, tf.float32); nscale = float(scales.noise_scale)
 
-        def aug_fn(x, y):                                       # same formulas as perturb.perturb, drawn per sample
+        def aug_fn(x, y):                                     
             b = tf.shape(x)[0]
             ci = tf.random.uniform([b], 0, len(cl), dtype=tf.int32)
             lv, nz = tf.gather(LV, ci)[:, None, None], tf.gather(NZ, ci)[:, None, None]
@@ -160,7 +160,7 @@ def train_fold(variant, Xtr, ytr, gtr, Xte, k, vdir, conds, seed=42, epochs=100,
             x = x + tf.random.normal(tf.shape(x)) * nscale * nz
             return x, y
         ds = ds.map(aug_fn, num_parallel_calls=tf.data.AUTOTUNE)
-        Xes = mix_perturb(Xes, scales, np.random.default_rng(int(seed) + int(k)))     # early stopping sees the training distribution
+        Xes = mix_perturb(Xes, scales, np.random.default_rng(int(seed) + int(k)))    
     ds = ds.prefetch(tf.data.AUTOTUNE)
 
     cw = dict(enumerate(compute_class_weight("balanced", classes=np.arange(7), y=yfit))) if class_weight else None
@@ -183,7 +183,7 @@ def ensure_fold(variant, k, vdir, conds, Xtr, ytr, gtr, Xte, trainer=train_fold,
     if not need:
         return have
     mf = vdir / f"fold{k}.keras"
-    if have and mf.exists():                                                  # only new conditions requested: no retraining
+    if have and mf.exists():                                                 
         import tensorflow as tf
         from wifisense_ml.perturb import fit_scales
         time_center_layer()
@@ -195,7 +195,7 @@ def ensure_fold(variant, k, vdir, conds, Xtr, ytr, gtr, Xte, trainer=train_fold,
     return have
 
 
-# ------------------------------------------------------------------ analysis
+
 def pooled_f1(y, p):
     return float(f1_score(y, p, average="macro"))
 
@@ -238,7 +238,7 @@ def analyze(out, y, g, folds, conds, rob_conds, z, tag="final"):
     def fold_scores(pred):  # macro-F1 per fold
         return np.array([pooled_f1(y[folds == k], pred[folds == k]) for k in ks])
 
-    # strongest classical reference (data-driven, same robust score as the CNN variants)
+ 
     cls = classical_sets(z); crow = []
     for key, d in cls.items():
         if all(c in d for c in rob_conds):
@@ -282,7 +282,7 @@ def analyze(out, y, g, folds, conds, rob_conds, z, tag="final"):
     best = tab.drop(index=[i for i in tab.index if i.startswith("[")]).index[0]
     print(f"\nBest CNN variant by the pre-declared rule: {best}")
 
-    # key-compatible export so t11 tools / merge_oof.py can add the CNN to the classical tables
+   
     ex = dict(y=y, g=g, pos=z["pos"], fold=z["fold"])
     for v, o in done.items():
         cfg = VARIANTS[v]
