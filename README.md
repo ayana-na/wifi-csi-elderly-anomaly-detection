@@ -138,6 +138,8 @@ The CNN will:
 - Address class imbalance through balanced class weights.
 - Be evaluated against classical baselines.
 
+The follow-up CNN optimisation and simulated-robustness workflow is documented in [`experiments/deep_learning/1d_cnn/README.md`](experiments/deep_learning/1d_cnn/README.md).
+
 ### 4.7 Robustness Analysis
 
 Models will be tested under simulated signal perturbations:
