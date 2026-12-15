@@ -27,7 +27,7 @@ def stress_windows(X, name, train_mean):
         X *= np.float32(val)
     elif kind == "ant":
         X[:, :, val * N_SUB:(val + 1) * N_SUB] = train_mean[val * N_SUB:(val + 1) * N_SUB]
-    else:                                                       # packet loss: forward-fill the lost steps
+    else:                                                       
         n, t, _ = X.shape
         drop = rng.random((n, t)) < val
         drop[:, 0] = False
@@ -40,7 +40,7 @@ def tf_loader(out):
     """Returns load(variant, fold) -> predict(X) for the fold models saved by cnn_optimize.py."""
     import tensorflow as tf
     from cnn_optimize import time_center_layer
-    time_center_layer()                                         # registers the custom layer before loading
+    time_center_layer()                                        
 
     def load(variant, k):
         m = tf.keras.models.load_model(Path(out) / variant / f"fold{k}.keras", compile=False)
@@ -79,7 +79,7 @@ def run_stress(out, variants, X_all, y, folds, idx, load_predictor, classical=No
     g = df.groupby(["model", "test"]).macro_f1.agg(["mean", "std"]).reset_index()
     g.columns = ["model", "test", "F1_mean", "F1_sd"]; g.to_csv(out / "stress_summary.csv", index=False)
     tab = g.pivot(index="model", columns="test", values="F1_mean")[names]
-    tab["worst_case"] = tab[names[1:]].min(axis=1)             # worst of the stress tests (clean excluded)
+    tab["worst_case"] = tab[names[1:]].min(axis=1)            
     tab.to_csv(out / "stress_table.csv")
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
