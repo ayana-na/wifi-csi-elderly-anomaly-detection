@@ -5,8 +5,7 @@ predictions in the identical row order as t11_cv_oof_predictions.npz, so t11_sta
 group-bootstrap comparison against SVM / HGB / XGB / CAT.
 
 Differences from the original Fold-0 notebook run (all on purpose):
-  * early stopping / LR reduction use a held-out 15% of the TRAINING GROUPS, never the test fold (removes the mild
-    selection bias of monitoring the same fold you report);
+  * early stopping / LR reduction use a held-out 15% of the TRAINING GROUPS, never the test fold 
   * normalisation mean/std are fitted per fold on the fit part only, and SAVED (the dashboard needs them);
   * every fold's model is saved, so the noise tests (task 2) need no retraining;
   * USE_CLASS_WEIGHT=False keeps the original recipe (no class weights). Set --class-weight to match the
@@ -14,7 +13,6 @@ Differences from the original Fold-0 notebook run (all on purpose):
 Resumable: each finished fold is saved at once; re-running the same command skips the folds already done.
 Locked-test rows are excluded from every fit, validation, selection, and evaluation step (cv_fold == -1); the combined arrays are read only to preserve the original row alignment.
 
-Colab usage (after `pip install -q openpyxl`):
   %run cnn_cv_oof.py --oof /content/.../t11_cv_oof_merged.npz --out /content/drive/MyDrive/cnn_cv
 """
 import argparse, json
@@ -36,7 +34,7 @@ def load_all(data_root=DATA_ROOT, meta_path=META_PATH):
     if not Path(meta_path).exists():
         raise FileNotFoundError(f"Split file not found: {meta_path}\n -> Is the repo cloned and on feature/cnn-optimization?")
 
-    def find(sub, name):                       # the layout used in the training notebook: <root>/data/X_*.csv, <root>/label/y_*.csv
+    def find(sub, name):                       
         q = root / sub / name
         if q.exists():
             return q
@@ -81,7 +79,7 @@ def build_cnn():
     from tensorflow.keras import layers, models
     inp = layers.Input(shape=(250, 90))
     x = inp
-    for filters, k, pool in ((64, 7, True), (128, 5, True), (256, 3, False)):       # identical to the reported model
+    for filters, k, pool in ((64, 7, True), (128, 5, True), (256, 3, False)):       
         x = layers.Conv1D(filters, k, padding="same")(x)
         x = layers.BatchNormalization()(x)
         x = layers.Activation("relu")(x)
@@ -130,12 +128,12 @@ def run(X_all, y_all, meta, z, out, trainer=train_one_fold, **kw):
         te, tr = folds == k, folds != k
         assert not (set(g[tr]) & set(g[te])), "group on both sides of a CV fold"
         fp, fj = out / f"fold{k}_pred.npy", out / f"fold{k}_info.json"
-        if fp.exists() and fj.exists() and len(np.load(fp)) == int(te.sum()):      # finished in an earlier session
+        if fp.exists() and fj.exists() and len(np.load(fp)) == int(te.sum()):      
             pred, info = np.load(fp), json.loads(fj.read_text())
             print(f"[cnn-cv] fold {k}: found saved result, skipping training", flush=True)
         else:
             pred, info = trainer(X_all[idx[tr]], y[tr], g[tr], X_all[idx[te]], k, out, **kw)
-            np.save(fp, pred); fj.write_text(json.dumps(info))                      # saved immediately, survives a disconnect
+            np.save(fp, pred); fj.write_text(json.dumps(info))                    
         oof[te] = pred
         rows.append(dict(fold=k, macro_f1=f1_score(y[te], pred, average="macro"), acc=float((pred == y[te]).mean()),
                          n_test=int(te.sum()), n_test_groups=len(set(g[te])), **info))
