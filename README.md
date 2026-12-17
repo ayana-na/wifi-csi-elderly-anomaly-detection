@@ -258,11 +258,11 @@ wifi-csi-elderly-anomaly-detection/
 
 | Member | Responsibilities |
 |---|---|
-| Aya Nassr | Team leadership, project coordination, 1D-CNN, robustness and evaluation, final integration |
+| Aya Nassr | Team leadership, project coordination, 1D-CNN, robustness and evaluation, final integration ,anomaly-detection experiments using Isolation Forest, Deep SVDD and Deep SAD |
 | Anthony Bou Doumeth | Data engineering, shared code library, data loading and validation, repository setup, group-aware split |
 | Perla Samaha | Data verification, label mapping, split documentation, overlap and grouping analysis |
 | Jad Kassem | EDA, feature engineering, spectral feature exploration, classical ML baselines |
-| Jean-Pierre Nakhoul | Anomaly detection using Autoencoder or Isolation Forest, ROC-AUC analysis |
+| Jean-Pierre Nakhoul | Anomaly detection using Autoencoder |
 | Raneem Mahmoud | Streamlit dashboard, animated avatar, alerts and demonstration |
 
 **Report and Presentation:** All team members.
